@@ -1,0 +1,71 @@
+# ---- Node / package managers ----
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+.yarn-integrity
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp.*
+
+# ---- Angular / build output ----
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+.angular/
+*.tsbuildinfo
+.ng-build-cache/
+
+# ---- SSR / prerender artifacts ----
+/dist-server/
+/.output/
+/functions/lib/
+
+# ---- Tailwind / CSS build ----
+/.cache/
+
+# ---- Firebase ----
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+.runtimeconfig.json
+# NOTE: firebase.json and .firebaserc ARE tracked (config, not artifacts).
+
+# ---- Environment / secrets (never commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Test / coverage / visual-proof artifacts ----
+/coverage/
+/playwright-report/
+/test-results/
+/e2e/screenshots/
+/visual-proof/
+*.lcov
+
+# ---- Editors / IDE ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# ---- OS ----
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---- Logs ----
+*.log
+logs/

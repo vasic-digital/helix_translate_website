@@ -1,0 +1,32 @@
+# helix-deps.yaml — own-org Git dependency manifest for helix_translate_website
+#
+# Declares this repository's own-org (vasic-digital / HelixDevelopment) Git SSH
+# dependencies so a consumer can reconstruct the dependency graph from the
+# project root. Dependencies are consumed by reference (submodule / npm),
+# NEVER copied into this tree, and stay project-agnostic + reusable.
+#
+# Schema mirrors the standard helix-deps manifest.
+
+schema_version: 1
+
+deps:
+  - name: design_system
+    ssh_url: git@github.com:vasic-digital/design_system.git
+    ref: main
+    why: >-
+      Shared OpenDesign design tokens (color palette light + dark, typography,
+      spacing, component-level tokens) + Angular adapters (ThemeService,
+      I18nService, ThemeToggle, LanguagePicker). This website consumes the
+      tokens/themes to style every surface via Tailwind v4 — it does NOT
+      re-implement design primitives. Consumed as a submodule / npm dependency,
+      never copied; extended upstream for any missing pattern rather than forked.
+    layout: flat
+
+transitive_handling:
+  recursive: true
+  conflict_resolution: operator-required
+
+# This website is a leaf consumer: it is a marketing/docs site, not itself a
+# reusable engine, so no downstream project depends on it. It has no
+# language-specific dependency subtree beyond the design_system consumed above.
+language_specific_subtree: false
